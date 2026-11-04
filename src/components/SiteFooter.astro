@@ -1,13 +1,14 @@
 ---
-import { siteConfig } from '../config/site';
 const year = new Date().getFullYear();
+const { locale = 'de' } = Astro.props;
+const isGerman = locale === 'de';
 ---
 
 <footer>
 	<div class="footer-inner">
-		<p class="footer-heading">Have a good project in mind?</p>
-		<a class="email" href="/contact">Start a conversation <span aria-hidden="true">↗</span></a>
-		<div class="bottom"><span>&copy; {year} rotpunkt.dev</span><span><a href="/imprint">Imprint</a> · <a href="/privacy">Privacy</a></span></div>
+		<p class="footer-heading">{isGerman ? 'Du hast ein gutes Projekt im Kopf?' : 'Have a good project in mind?'}</p>
+		<a class="email" href={isGerman ? '/contact' : '/en/contact'}>{isGerman ? 'Lass uns darüber sprechen' : 'Start a conversation'} <span aria-hidden="true">↗</span></a>
+		<div class="bottom"><span>&copy; {year} rotpunkt.dev</span><span><a href={isGerman ? '/imprint' : '/en/imprint'}>{isGerman ? 'Impressum' : 'Imprint'}</a> · <a href={isGerman ? '/privacy' : '/en/privacy'}>{isGerman ? 'Datenschutz' : 'Privacy'}</a></span></div>
 	</div>
 </footer>
 

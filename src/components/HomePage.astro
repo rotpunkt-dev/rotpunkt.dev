@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { projects } from '../data/projects';
+
+const { locale = 'de' } = Astro.props;
+const de = locale === 'de';
+const projectTranslations: Record<string, { discipline: string; title: string; alt: string }> = {
+	'fritz-miller': { discipline: 'Bergführer', title: 'Ein ruhiger, bildstarker Auftritt für Bergführer und Alpinist.', alt: 'Startseite von Fritz Miller, Bergführer' },
+	'korbinian-schmidtner': { discipline: 'Bergführer', title: 'Geführte Sommer- und Wintererlebnisse in den Alpen.', alt: 'Startseite von Korbinian Schmidtner, Bergführer' },
+	'kassen-taher-saleh': { discipline: 'Mitglied des Bundestags', title: 'Politische Kommunikation – frisch, klar und zugänglich.', alt: 'Startseite von Kassem Taher Saleh' },
+	'swantje-michaelsen': { discipline: 'Mitglied des Bundestags', title: 'Politische Arbeit sichtbar machen.', alt: 'Startseite von Swantje Michaelsen, Mitglied des Bundestags' },
+};
+const copy = de ? {
+	title: 'rotpunkt.dev | Webagentur', description: 'rotpunkt.dev ist eine unabhängige Webagentur. Wir gestalten durchdachte, leichte Websites für Menschen und Organisationen mit etwas zu sagen.',
+	heroKicker: 'Unabhängige Webagentur', heroStart: 'Websites', heroEm: 'leicht', heroJoin: 'und', heroFast: 'schnell.',
+	workKicker: 'Ausgewählte Projekte', workTitle: ['Für die Menschen', 'dahinter gemacht.'], servicesKicker: 'Was wir tun', servicesTitle: ['Von der ersten Frage', 'bis zur Website, die bleibt.'],
+	services: [
+		['Strategie & Struktur', 'Die Geschichte, Zielgruppe und Struktur finden, die eine Website nützlich machen.'],
+		['Identität & Interface', 'Jedem Projekt eine klare visuelle Sprache und einen mühelosen Weg durch die Inhalte geben.'],
+		['Entwicklung & Betreuung', 'Schnelle, flexible Websites entwickeln, die sich einfach pflegen und weiterentwickeln lassen.'],
+	],
+	aboutKicker: 'Über rotpunkt.dev', aboutTitle: 'Klein genug, um auf jedes Detail zu achten. Erfahren genug, um zu wissen, worauf es ankommt.',
+	aboutText: 'Wir arbeiten eng mit unseren Kundinnen und Kunden zusammen, um komplexe Ideen in klare, unverwechselbare Websites zu verwandeln. Keine unnötigen Ebenen, keine Blackboxen – nur durchdachtes Design und zuverlässige Entwicklung, die zusammenwirken.', aboutLink: 'Erzähl uns von deinem Projekt',
+} : {
+	title: 'rotpunkt.dev | web agency', description: 'rotpunkt.dev is an independent web agency creating thoughtful, light websites for people and organisations with something to say.',
+	heroKicker: 'Independent web agency', heroStart: 'Websites', heroEm: 'light', heroJoin: 'and', heroFast: 'fast.',
+	workKicker: 'Selected work', workTitle: ['Built around the', 'people behind it.'], servicesKicker: 'What we do', servicesTitle: ['From the first question', 'to a site that lasts.'],
+	services: [
+		['Strategy & structure', 'Finding the story, audience and shape that make a website useful.'],
+		['Identity & interface', 'Giving every project a clear visual voice and an effortless path through it.'],
+		['Development & care', 'Building fast, flexible sites that are straightforward to run and evolve.'],
+	],
+	aboutKicker: 'About rotpunkt.dev', aboutTitle: 'Small enough to care about every detail. Experienced enough to know which ones count.',
+	aboutText: 'We work closely with clients to turn complex ideas into clear, distinctive websites. No unnecessary layers, no black boxes: just thoughtful design and reliable development, working together.', aboutLink: 'Let’s talk about your project',
+};
+---
+
+<Layout locale={locale} title={copy.title} description={copy.description}>
+	<SiteHeader locale={locale} />
+	<main id="main-content">
+		<section class="hero">
+			<p class="kicker">{copy.heroKicker}</p>
+			<h1>{copy.heroStart}<br /><em>{copy.heroEm}</em> {copy.heroJoin} <em>{copy.heroFast}</em></h1>
+		</section>
+
+		<section class="work" id="work" aria-labelledby="work-heading">
+			<div class="section-head"><p class="kicker">{copy.workKicker}</p><h2 id="work-heading">{copy.workTitle[0]}<br />{copy.workTitle[1]}</h2></div>
+			<div class="project-grid">
+				{projects.map((project) => {
+					const translation = de ? projectTranslations[project.slug] : undefined;
+					return (
+						<a class={`project ${project.colour}`} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${de ? 'Website von' : 'Visit the'} ${project.name}${de ? ' besuchen' : ' website'}`}>
+							<div class="project-meta"><span>{project.name}</span><span>{translation?.discipline ?? project.discipline}</span></div>
+							<h3>{translation?.title ?? project.title}</h3>
+							<p class="project-stack">{project.techStack.join(' · ')}</p>
+							<img src={project.image} alt={translation?.alt ?? project.alt} width="1200" height="800" loading="lazy" decoding="async" />
+						</a>
+					);
+				})}
+			</div>
+		</section>
+
+		<section class="services" id="services" aria-labelledby="services-heading">
+			<p class="kicker">{copy.servicesKicker}</p>
+			<h2 id="services-heading">{copy.servicesTitle[0]}<br />{copy.servicesTitle[1]}</h2>
+			<div class="service-list">
+				{copy.services.map(([title, description], index) => <div><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></div>)}
+			</div>
+		</section>
+
+		<section class="about" id="about">
+			<p class="kicker">{copy.aboutKicker}</p>
+			<div><h2>{copy.aboutTitle}</h2><p>{copy.aboutText}</p><a href={de ? '/contact' : '/en/contact'}>{copy.aboutLink} <span aria-hidden="true">↗</span></a></div>
+		</section>
+	</main>
+	<SiteFooter locale={locale} />
+</Layout>
+
+<style>
+	main { overflow: hidden; } .hero, .work, .services, .about { width: min(calc(100% - 3rem), 78rem); margin: 0 auto; }
+	.hero { min-height: 72vh; padding: clamp(5rem, 11vw, 10rem) 0 5rem; display: grid; align-content: start; }
+	.kicker { margin: 0 0 1.15rem; font: 700 .75rem/1.2 ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+	h1, h2, h3, p { margin-top: 0; } h1, h2 { letter-spacing: -.07em; line-height: .94; font-weight: 800; } h1 { font-size: clamp(4rem, 10vw, 9rem); } h1 em { color: var(--violet); font-style: normal; }
+	.work { padding-top: 3rem; } .section-head { display: grid; grid-template-columns: 1fr 2fr; padding-bottom: 2.5rem; } h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); }
+	.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } .project { min-height: 31rem; padding: 1.5rem; display: flex; flex-direction: column; border-radius: 1.5rem; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .16s ease, box-shadow .16s ease; } .project:hover { transform: translateY(-.35rem); box-shadow: 0 1.25rem 2.5rem rgba(23,23,23,.12); } .project.acid { background: var(--acid); } .project.violet { background: #d4c7ff; } .project.coral { background: #ff9d7c; } .project.blue { background: #8fcae6; } :global(:root[data-theme='dark']) .project.acid { background: #b9d83d; color: #171717; } :global(:root[data-theme='dark']) .project.violet { background: #a18cff; color: #171717; } :global(:root[data-theme='dark']) .project.coral, :global(:root[data-theme='dark']) .project.blue { color: #171717; } .project-meta { display: flex; justify-content: space-between; gap: 1rem; font: 700 .69rem/1.2 ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; } .project h3 { max-width: 29rem; margin: 2rem 0 1rem; font-size: clamp(1.55rem, 2.8vw, 2.5rem); letter-spacing: -.055em; line-height: 1.05; } .project-stack { margin: 0 0 1.5rem; color: #171717; font: 700 .72rem/1.3 ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; opacity: 1; } .project img { width: 100%; height: 16rem; object-fit: cover; object-position: top; border-radius: .85rem; box-shadow: 0 .8rem 1.7rem rgba(0,0,0,.17); }
+	@media (min-width: 721px) { .project { min-height: 38rem; } .project img { height: 20rem; } }
+	.services { padding: 10rem 0; } .services > h2 { margin-bottom: 4rem; } .service-list { border-top: 1px solid var(--line); } .service-list > div { display: grid; grid-template-columns: 10rem 1.25fr 1fr; gap: 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); } .service-list span { font: 700 .75rem ui-monospace, monospace; color: var(--muted); } .service-list h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.04em; } .service-list p { margin: 0; color: var(--muted); line-height: 1.5; }
+	.about { padding: 5rem 0; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; border-top: 1px solid var(--line); } .about h2 { font-size: clamp(2.25rem, 4.2vw, 4rem); } .about p { max-width: 38rem; margin: 2rem 0; font-size: 1.15rem; line-height: 1.6; color: var(--muted); } .about a { font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: .25em; white-space: nowrap; }
+	@media (max-width: 720px) { .hero, .work, .services, .about { width: min(calc(100% - 1.5rem), 78rem); } .hero { min-height: 65vh; } .section-head, .about { display: block; } .section-head .kicker { margin-bottom: 2rem; } .project-grid { grid-template-columns: 1fr; gap: 1rem; } .project { min-height: 0; padding: 1rem; border-radius: 1rem; } .project-meta { align-items: flex-start; font-size: .62rem; } .project-meta span:last-child { max-width: 8rem; text-align: right; } .project h3 { margin: 1.5rem 0 .75rem; font-size: clamp(1.65rem, 8vw, 2.25rem); line-height: 1.02; } .project-stack { margin-bottom: 1.25rem; font-size: .65rem; } .project img { height: auto; aspect-ratio: 3 / 2; border-radius: .65rem; } .services { padding: 7rem 0; } .service-list > div { grid-template-columns: 3rem 1fr; } .service-list p { grid-column: 2; } .about { padding-top: 4rem; } }
+</style>

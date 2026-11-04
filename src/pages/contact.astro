@@ -7,27 +7,27 @@ const sent = Astro.url.searchParams.get('sent') === '1';
 const error = Astro.url.searchParams.get('error');
 ---
 
-<Layout title="Contact us | rotpunkt.dev" description="Tell rotpunkt.dev about your next website project.">
-	<SiteHeader />
+<Layout locale="de" title="Kontakt | rotpunkt.dev" description="Erzähl rotpunkt.dev von deinem nächsten Website-Projekt.">
+	<SiteHeader locale="de" />
 	<main id="main-content">
-		<p class="eyebrow">Contact us</p>
-		<h1>Let’s make<br /><em>something good.</em></h1>
-		<p class="intro">Tell us a little about what you are working on. We’ll get back to you as soon as possible.</p>
+		<p class="eyebrow">Kontakt</p>
+		<h1>Lass uns<br /><em>etwas Gutes machen.</em></h1>
+		<p class="intro">Erzähl uns ein wenig davon, woran du arbeitest. Wir melden uns so bald wie möglich zurück.</p>
 
-		{sent && <p class="notice success" role="status">Thanks for reaching out. Your message is on its way.</p>}
-		{error === 'validation' && <p class="notice error" role="alert">Please add your name, a valid email address and a message.</p>}
-		{error === 'server' && <p class="notice error" role="alert">Something went wrong while sending your message. Please try again or email us directly.</p>}
+		{sent && <p class="notice success" role="status">Vielen Dank für deine Nachricht. Sie ist unterwegs.</p>}
+		{error === 'validation' && <p class="notice error" role="alert">Bitte gib deinen Namen, eine gültige E-Mail-Adresse und eine Nachricht ein.</p>}
+		{error === 'server' && <p class="notice error" role="alert">Beim Senden deiner Nachricht ist etwas schiefgelaufen. Bitte versuche es erneut oder schreib uns direkt.</p>}
 
 		<form method="POST" action="/api/contact">
 			<div class="field"><label for="name">Name <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" required /></div>
-			<div class="field"><label for="email">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
-			<div class="field"><label for="message">Message <span aria-hidden="true">*</span></label><textarea id="message" name="message" rows="7" required></textarea></div>
+			<div class="field"><label for="email">E-Mail <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+			<div class="field"><label for="message">Nachricht <span aria-hidden="true">*</span></label><textarea id="message" name="message" rows="7" required></textarea></div>
 			<div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-			<button type="submit">Send<span aria-hidden="true">↗</span></button>
-			<p class="form-note">By submitting this form, you agree that we may use your details to respond. See our <a href="/privacy">privacy policy</a>.</p>
+			<button type="submit">Senden<span aria-hidden="true">↗</span></button>
+			<p class="form-note">Mit dem Absenden des Formulars stimmst du zu, dass wir deine Angaben zur Beantwortung deiner Nachricht verwenden. Weitere Informationen findest du in unserer <a href="/privacy">Datenschutzerklärung</a>.</p>
 		</form>
 	</main>
-	<SiteFooter />
+	<SiteFooter locale="de" />
 </Layout>
 
 <style>

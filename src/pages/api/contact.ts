@@ -18,6 +18,7 @@ const optional = (...names: string[]) => {
 const escapeHeader = (value: string) => value.replace(/[\r\n]/g, ' ').trim();
 
 export const POST: APIRoute = async ({ request, redirect }) => {
+	const contactPath = new URL(request.url).searchParams.get('lang') === 'en' ? '/en/contact' : '/contact';
 	try {
 		const form = await request.formData();
 		const name = String(form.get('name') ?? '').trim().slice(0, 200);
@@ -26,9 +27,9 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 		const website = String(form.get('website') ?? '').trim();
 
 		// Quietly accept honeypot submissions without sending them.
-		if (website) return redirect('/contact?sent=1', 303);
+		if (website) return redirect(`${contactPath}?sent=1`, 303);
 		if (!name || !email || !message || !/^\S+@\S+\.\S+$/.test(email)) {
-			return redirect('/contact?error=validation', 303);
+			return redirect(`${contactPath}?error=validation`, 303);
 		}
 
 		const region = required('AWS_REGION');
@@ -51,9 +52,9 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 			},
 		}));
 
-		return redirect('/contact?sent=1', 303);
+		return redirect(`${contactPath}?sent=1`, 303);
 	} catch (error) {
 		console.error('Contact form submission failed', error);
-		return redirect('/contact?error=server', 303);
+		return redirect(`${contactPath}?error=server`, 303);
 	}
 };

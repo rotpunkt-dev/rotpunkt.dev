@@ -10,5 +10,6 @@ export const siteConfig = {
 		{ href: '/en/#work', label: 'Work' },
 		{ href: '/en/#services', label: 'Services' },
 		{ href: '/en/#about', label: 'About' },
+		{ href: '/en/contact', label: 'Contact' },
 	],
 };

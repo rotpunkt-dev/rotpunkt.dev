@@ -4,7 +4,7 @@ First-draft portfolio website for rotpunkt.dev, built with Astro from the [Maria
 
 ## Development
 
-Requires Node.js 22 or newer and pnpm.
+Requires Node.js 22.23.4 or newer and pnpm.
 
 ```sh
 pnpm install
